@@ -1,0 +1,76 @@
+<view class="container">
+  <!-- 搜索框 -->
+  <view class="search-box card">
+    <input class="search-input" placeholder="搜索语法笔记..." value="{{searchKey}}" bindinput="onSearchInput" bindconfirm="searchGrammar"/>
+    <text class="search-icon" bindtap="searchGrammar">🔍</text>
+  </view>
+
+  <!-- 添加按钮 -->
+  <view class="add-btn" bindtap="goToAddGrammar">
+    <text>+</text>
+  </view>
+
+  <!-- 添加分组按钮 -->
+  <view class="add-group-btn" bindtap="showAddGroup">
+    <text>分组管理</text>
+  </view>
+
+  <!-- 新建分组弹窗 -->
+  <view class="modal-mask" wx:if="{{showAddGroupModal}}" catchtap="closeAddGroupModal">
+    <view class="modal-content" catchtap="false">
+      <view class="modal-title">分组管理</view>
+      <view class="modal-input-group">
+        <input class="modal-input" placeholder="请输入标题 1（大字显示）" value="{{newGroupNameA}}" bindinput="onNameAInput" />
+        <input class="modal-input" placeholder="请输入标题 2（小字显示，可选）" value="{{newGroupNameC}}" bindinput="onNameCInput" />
+      </view>
+      <view class="modal-btn-group">
+        <button class="modal-btn-delete" bindtap="deleteGroup">删除分组</button>
+        <button class="modal-btn-cancel" bindtap="closeAddGroupModal">取消</button>
+        <button class="modal-btn-confirm" bindtap="confirmAddGroup">确定</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 语法列表 -->
+  <view class="grammar-list">
+    <view class="grammar-group" wx:for="{{groupedGrammar}}" wx:key="name">
+      <!-- 分组标题 -->
+      <view class="group-header" bindtap="toggleGroup" data-group="{{item.name}}">
+        <view class="group-info">
+          <text class="group-name-a">{{item.nameA}}</text>
+          <text class="group-name-c">{{item.nameC}}</text>
+        </view>
+        <view class="group-meta">
+          <text class="group-count">{{item.items.length}}条</text>
+          <text class="group-arrow">{{expandedGroups[item.name] ? '▲' : '▼'}}</text>
+        </view>
+      </view>
+
+      <!-- 分组内容 -->
+      <view class="group-content" wx:if="{{expandedGroups[item.name]}}">
+        <view class="grammar-card card" wx:for="{{item.items}}" wx:key="_id" wx:for-item="grammar" bindtap="showGrammarDetail" data-item="{{grammar}}">
+          <view class="grammar-header">
+            <view class="grammar-title">
+              <text class="title-text">{{grammar.title}}</text>
+              <view class="star-display" wx:if="{{grammar.starRating > 0}}">
+                <image wx:for="{{grammar.starRating}}" wx:key="*this" src="/images/star.png" class="star-icon-small" />
+              </view>
+            </view>
+            <text class="grammar-date">{{grammar.createDate}}</text>
+          </view>
+          <view class="grammar-content">{{grammar.summary}}</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{grammarList.length === 0 && !loading}}">
+    <text>暂无语法笔记，点击添加第一个吧！</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

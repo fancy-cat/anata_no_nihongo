@@ -1,0 +1,121 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 140rpx;
+}
+
+.add-plan-box {
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.form-item {
+  margin-bottom: 20rpx;
+}
+
+.input {
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+}
+
+.textarea {
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  min-height: 120rpx;
+}
+
+.picker {
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.btn-add {
+  background-color: #4A90D9;
+  color: #fff;
+  border-radius: 8rpx;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  margin-top: 10rpx;
+}
+
+.plans-section {
+  margin-bottom: 30rpx;
+}
+
+.section-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  padding: 20rpx 10rpx;
+}
+
+.plan-card {
+  padding: 24rpx;
+  margin-bottom: 16rpx;
+}
+
+.plan-card.done {
+  opacity: 0.7;
+}
+
+.plan-card.done .plan-title {
+  text-decoration: line-through;
+}
+
+.plan-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12rpx;
+}
+
+.plan-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.plan-actions {
+  display: flex;
+  align-items: center;
+}
+
+.action-icon {
+  font-size: 32rpx;
+  color: #4A90D9;
+  margin-left: 16rpx;
+  padding: 8rpx;
+}
+
+.action-icon.delete {
+  font-size: 28rpx;
+}
+
+.plan-content {
+  font-size: 26rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+  line-height: 1.5;
+}
+
+.plan-footer {
+  padding-top: 16rpx;
+  border-top: 1rpx solid #f0f0f0;
+}
+
+.plan-date {
+  font-size: 24rpx;
+  color: #999;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 80rpx 0;
+  color: #999;
+}

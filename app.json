@@ -1,0 +1,52 @@
+{
+  "pages": [
+    "pages/words/words",
+    "pages/grammar/grammar",
+    "pages/profile/profile",
+    "pages/words/add-word/add-word",
+    "pages/words/review/review",
+    "pages/grammar/add-grammar/add-grammar",
+    "pages/profile/edit-profile/edit-profile",
+    "pages/profile/plans/plans",
+    "pages/challenge/challenge"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A90D9",
+    "navigationBarTitleText": "学习助手",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#4A90D9",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/words/words",
+        "text": "单词",
+        "iconPath": "images/words.png",
+        "selectedIconPath": "images/words-active.png"
+      },
+      {
+        "pagePath": "pages/grammar/grammar",
+        "text": "语法",
+        "iconPath": "images/grammar.png",
+        "selectedIconPath": "images/grammar-active.png"
+      },
+      {
+        "pagePath": "pages/challenge/challenge",
+        "text": "挑战",
+        "iconPath": "images/challenge.png",
+        "selectedIconPath": "images/challenge-active.png"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "text": "我",
+        "iconPath": "images/profile.png",
+        "selectedIconPath": "images/profile-active.png"
+      }
+    ]
+  },
+  "cloud": true,
+  "sitemapLocation": "sitemap.json"
+}

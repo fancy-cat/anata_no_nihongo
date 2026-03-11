@@ -1,0 +1,54 @@
+<view class="container">
+  <view class="add-plan-box card">
+    <view class="form-item">
+      <input class="input" placeholder="计划标题" value="{{planTitle}}" bindinput="onTitleInput"/>
+    </view>
+    <view class="form-item">
+      <textarea class="textarea" placeholder="计划内容..." value="{{planContent}}" bindinput="onContentInput" maxlength="500"/>
+    </view>
+    <view class="form-item">
+      <picker mode="date" value="{{dueDate}}" bindchange="onDateChange">
+        <view class="picker">截止日期：{{dueDate || '选择日期'}}</view>
+      </picker>
+    </view>
+    <button class="btn-add" bindtap="addPlan">添加计划</button>
+  </view>
+
+  <view class="plans-section">
+    <view class="section-title">进行中 ({{doingPlans.length}})</view>
+    <view class="plan-card card" wx:for="{{doingPlans}}" wx:key="_id">
+      <view class="plan-header">
+        <text class="plan-title">{{item.title}}</text>
+        <view class="plan-actions">
+          <text class="action-icon" bindtap="togglePlan" data-id="{{item._id}}">✓</text>
+          <text class="action-icon delete" bindtap="deletePlan" data-id="{{item._id}}">🗑</text>
+        </view>
+      </view>
+      <view class="plan-content">{{item.content}}</view>
+      <view class="plan-footer">
+        <text class="plan-date">截止：{{item.dueDate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="plans-section">
+    <view class="section-title">已完成 ({{donePlans.length}})</view>
+    <view class="plan-card card done" wx:for="{{donePlans}}" wx:key="_id">
+      <view class="plan-header">
+        <text class="plan-title">{{item.title}}</text>
+        <view class="plan-actions">
+          <text class="action-icon" bindtap="togglePlan" data-id="{{item._id}}">✓</text>
+          <text class="action-icon delete" bindtap="deletePlan" data-id="{{item._id}}">🗑</text>
+        </view>
+      </view>
+      <view class="plan-content">{{item.content}}</view>
+      <view class="plan-footer">
+        <text class="plan-date">完成于：{{item.updateDate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{plans.length === 0}}">
+    <text>暂无计划</text>
+  </view>
+</view>

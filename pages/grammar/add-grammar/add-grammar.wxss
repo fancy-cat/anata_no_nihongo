@@ -1,0 +1,223 @@
+.container {
+  padding: 20rpx;
+}
+
+.form-card {
+  padding: 40rpx 30rpx;
+}
+
+.form-item {
+  margin-bottom: 30rpx;
+}
+
+.label {
+  display: block;
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 12rpx;
+  font-weight: 500;
+}
+
+.input {
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+}
+
+.picker {
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+}
+
+.picker-value {
+  color: #333;
+}
+
+/* 星级选择样式 */
+.star-rating {
+  display: flex;
+  gap: 12rpx;
+  padding: 16rpx 0;
+}
+
+.star-icon {
+  width: 48rpx;
+  height: 48rpx;
+  opacity: 0.3;
+  transition: opacity 0.2s;
+}
+
+.star-icon.active {
+  opacity: 1;
+}
+
+.textarea {
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  min-height: 150rpx;
+}
+
+.detail-textarea {
+  min-height: 300rpx;
+}
+
+.btn-group {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 40rpx;
+}
+
+.btn-cancel {
+  background-color: #f5f5f5;
+  color: #666;
+  border-radius: 8rpx;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  width: 45%;
+}
+
+.btn-submit {
+  background-color: #4A90D9;
+  color: #fff;
+  border-radius: 8rpx;
+  padding: 20rpx 0;
+  font-size: 28rpx;
+  width: 45%;
+}
+
+.full-width {
+  width: 100%;
+}
+
+/* 例句列表样式 */
+.example-list {
+  margin-bottom: 20rpx;
+}
+
+.example-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20rpx;
+  background-color: #f9f9f9;
+  border-radius: 8rpx;
+  margin-bottom: 12rpx;
+  border-left: 4rpx solid #4A90D9;
+}
+
+.example-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.example-ja {
+  font-size: 28rpx;
+  color: #333;
+  margin-bottom: 8rpx;
+  font-weight: 500;
+}
+
+.example-zh {
+  font-size: 24rpx;
+  color: #666;
+}
+
+.example-delete {
+  font-size: 40rpx;
+  color: #ff4444;
+  padding: 0 10rpx;
+  line-height: 1;
+}
+
+.example-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12rpx;
+}
+
+.example-input-group .input {
+  margin-bottom: 0;
+}
+
+.btn-add-example {
+  background-color: #f0f0f0;
+  color: #4A90D9;
+  border-radius: 8rpx;
+  padding: 16rpx 0;
+  font-size: 26rpx;
+  margin-top: 8rpx;
+}
+
+/* 弹窗样式 */
+.modal-mask {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 40rpx 30rpx;
+  width: 600rpx;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 30rpx;
+}
+
+.modal-input-group {
+  display: flex;
+  flex-direction: column;
+  gap: 20rpx;
+  margin-bottom: 30rpx;
+}
+
+.modal-input {
+  background-color: #f5f5f5;
+  border-radius: 8rpx;
+  padding: 20rpx 24rpx;
+  font-size: 28rpx;
+  color: #333;
+}
+
+.modal-btn-group {
+  display: flex;
+  gap: 16rpx;
+  justify-content: center;
+}
+
+.modal-btn-cancel, .modal-btn-confirm {
+  flex: 1;
+  padding: 20rpx 0;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+}
+
+.modal-btn-cancel {
+  background-color: #f5f5f5;
+  color: #666;
+}
+
+.modal-btn-confirm {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}

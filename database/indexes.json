@@ -1,0 +1,77 @@
+{
+  "words": {
+    "indexes": [
+      {
+        "name": "status",
+        "keys": [
+          {
+            "name": "status",
+            "direction": "asc"
+          }
+        ]
+      },
+      {
+        "name": "createDate",
+        "keys": [
+          {
+            "name": "createDate",
+            "direction": "desc"
+          }
+        ]
+      },
+      {
+        "name": "word",
+        "keys": [
+          {
+            "name": "word",
+            "direction": "asc"
+          }
+        ]
+      }
+    ]
+  },
+  "grammar": {
+    "indexes": [
+      {
+        "name": "category",
+        "keys": [
+          {
+            "name": "category",
+            "direction": "asc"
+          }
+        ]
+      },
+      {
+        "name": "createDate",
+        "keys": [
+          {
+            "name": "createDate",
+            "direction": "desc"
+          }
+        ]
+      }
+    ]
+  },
+  "plans": {
+    "indexes": [
+      {
+        "name": "done",
+        "keys": [
+          {
+            "name": "done",
+            "direction": "asc"
+          }
+        ]
+      },
+      {
+        "name": "dueDate",
+        "keys": [
+          {
+            "name": "dueDate",
+            "direction": "asc"
+          }
+        ]
+      }
+    ]
+  }
+}

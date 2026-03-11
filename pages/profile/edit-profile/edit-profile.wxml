@@ -1,0 +1,18 @@
+<view class="container">
+  <view class="form-card card">
+    <view class="form-item">
+      <text class="label">昵称</text>
+      <input class="input" placeholder="请输入昵称" value="{{nickname}}" bindinput="onNicknameInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">学习目标</text>
+      <textarea class="textarea" placeholder="请输入你的学习目标" value="{{goal}}" bindinput="onGoalInput" maxlength="200"/>
+    </view>
+
+    <view class="btn-group">
+      <button class="btn-cancel" bindtap="goBack">取消</button>
+      <button class="btn-submit" bindtap="submitInfo">保存</button>
+    </view>
+  </view>
+</view>

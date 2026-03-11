@@ -1,0 +1,45 @@
+<view class="container">
+  <view class="detail-card">
+    <!-- 标题和星级 -->
+    <view class="title-section">
+      <text class="title">{{title}}</text>
+      <view class="star-display" wx:if="{{starRating > 0}}">
+        <image wx:for="{{starRating}}" wx:key="*this" src="/images/star.png" class="star-icon" />
+      </view>
+    </view>
+
+    <!-- 分组和日期 -->
+    <view class="meta-section">
+      <text class="meta-item">分组：{{groupName}}</text>
+      <text class="meta-item">添加日期：{{createDate}}</text>
+    </view>
+
+    <!-- 摘要 -->
+    <view class="section">
+      <text class="section-title">接续/摘要</text>
+      <view class="section-content">{{summary}}</view>
+    </view>
+
+    <!-- 详细说明 -->
+    <view class="section">
+      <text class="section-title">详细说明</text>
+      <view class="section-content detail-content">{{content}}</view>
+    </view>
+
+    <!-- 例句列表 -->
+    <view class="section" wx:if="{{examples.length > 0}}">
+      <text class="section-title">例句</text>
+      <view class="example-list">
+        <view class="example-item" wx:for="{{examples}}" wx:key="index">
+          <text class="example-ja">{{item.ja}}</text>
+          <text class="example-zh">{{item.zh}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <button class="btn-back" bindtap="goBack">返回</button>
+  </view>
+</view>

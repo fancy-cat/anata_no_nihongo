@@ -1,0 +1,28 @@
+<view class="container">
+  <view class="form-card card">
+    <view class="form-item">
+      <text class="label">单词（日语） *</text>
+      <input class="input" placeholder="请输入日语单词，如：こんにちは" value="{{word}}" bindinput="onWordInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">假名/发音</text>
+      <input class="input" placeholder="例如：こんにちは" value="{{phonetic}}" bindinput="onPhoneticInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">释义 *</text>
+      <textarea class="textarea" placeholder="请输入中文释义，可添加多个释义用换行分隔" value="{{meaning}}" bindinput="onMeaningInput" maxlength="500"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">例句（可选）</text>
+      <textarea class="textarea" placeholder="添加日语例句帮助记忆，可标注假名" value="{{example}}" bindinput="onExampleInput" maxlength="500"/>
+    </view>
+
+    <view class="btn-group">
+      <button class="btn-cancel" bindtap="goBack">取消</button>
+      <button class="btn-submit" bindtap="submitWord">保存</button>
+    </view>
+  </view>
+</view>

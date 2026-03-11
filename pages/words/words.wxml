@@ -1,0 +1,68 @@
+<view class="container">
+  <!-- 统计卡片 -->
+  <view class="stats-card card">
+    <view class="stats-row">
+      <view class="stat-item">
+        <text class="stat-num">{{totalWords}}</text>
+        <text class="stat-label">总单词数</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{dueToday}}</text>
+        <text class="stat-label">今日需复习</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-num">{{masteredWords}}</text>
+        <text class="stat-label">已掌握</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 功能入口 -->
+  <view class="action-card card">
+    <view class="action-row">
+      <view class="action-btn" bindtap="goToAddWord">
+        <text class="action-icon">+</text>
+        <text class="action-text">添加单词</text>
+      </view>
+      <view class="action-btn" bindtap="goToReview">
+        <text class="action-icon">📚</text>
+        <text class="action-text">开始复习</text>
+      </view>
+      <view class="action-btn" bindtap="showSummary">
+        <text class="action-icon">📊</text>
+        <text class="action-text">学习汇总</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 搜索框 -->
+  <view class="search-box card">
+    <input class="search-input" placeholder="搜索单词..." value="{{searchKey}}" bindinput="onSearchInput" bindconfirm="searchWords"/>
+    <text class="search-icon" bindtap="searchWords">🔍</text>
+  </view>
+
+  <!-- 单词列表 -->
+  <view class="words-list">
+    <view class="word-card card" wx:for="{{wordList}}" wx:key="_id" bindtap="showWordDetail" data-item="{{item}}">
+      <view class="word-header">
+        <text class="word-text">{{item.word}}</text>
+        <text class="word-phonetic">{{item.phonetic}}</text>
+      </view>
+      <view class="word-meaning">{{item.meaning}}</view>
+      <view class="word-footer">
+        <text class="word-date">添加于：{{item.createDate}}</text>
+        <text class="word-status status-{{item.status}}">{{statusText[item.status]}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{wordList.length === 0 && !loading}}">
+    <text>暂无单词，点击上方按钮添加第一个单词吧！</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

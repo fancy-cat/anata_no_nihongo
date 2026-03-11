@@ -1,0 +1,59 @@
+<view class="container">
+  <!-- 复习进度 -->
+  <view class="progress-card card">
+    <view class="progress-info">
+      <text>复习进度</text>
+      <text>{{currentIndex + 1}} / {{total}}</text>
+    </view>
+    <progress percent="{{progressPercent}}" stroke-width="6" border-radius="3" color="#4A90D9"/>
+  </view>
+
+  <!-- 单词卡片 -->
+  <view class="review-card card" wx:if="{{currentWord}}" bindlongtap="onWordLongPress">
+    <view class="word-main">
+      <text class="word-text">{{currentWord.word}}</text>
+      <text class="word-phonetic" wx:if="{{currentWord.phonetic}}">{{currentWord.phonetic}}</text>
+    </view>
+
+    <!-- 释义区域，点击显示 -->
+    <view class="meaning-section" bindtap="toggleMeaning">
+      <view class="meaning-hint" wx:if="{{!showMeaning}}">
+        <text>点击查看释义</text>
+      </view>
+      <view class="meaning-content" wx:else>
+        <view class="meaning-item">
+          <text class="meaning-label">释义：</text>
+          <text>{{currentWord.meaning}}</text>
+        </view>
+        <view class="example-item" wx:if="{{currentWord.example}}">
+          <text class="meaning-label">例句：</text>
+          <text>{{currentWord.example}}</text>
+        </view>
+      </view>
+    </view>
+
+    <!-- 掌握程度按钮 -->
+    <view class="action-buttons" wx:if="{{showMeaning}}">
+      <button class="btn-unknown" bindtap="rateWord" data-rate="0">不认识</button>
+      <button class="btn-somewhat" bindtap="rateWord" data-rate="1">模糊</button>
+      <button class="btn-known" bindtap="rateWord" data-rate="2">认识</button>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state card" wx:if="{{wordList.length === 0}}">
+    <text class="empty-icon">🎉</text>
+    <text class="empty-text">太棒了！目前没有需要复习的单词</text>
+    <button class="btn-back" bindtap="goBack">返回单词本</button>
+  </view>
+
+  <!-- 完成状态 -->
+  <view class="complete-state card" wx:if="{{isComplete}}">
+    <text class="complete-icon">🎊</text>
+    <text class="complete-text">复习完成！</text>
+    <view class="complete-stats">
+      <text>本次复习：{{total}}个</text>
+    </view>
+    <button class="btn-back" bindtap="goBack">返回单词本</button>
+  </view>
+</view>

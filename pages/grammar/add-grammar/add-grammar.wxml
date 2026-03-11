@@ -1,0 +1,76 @@
+<view class="container">
+  <view class="form-card card">
+    <view class="form-item">
+      <text class="label">语法标题 *</text>
+      <input class="input" placeholder="例如：～は、～が 的区别" value="{{title}}" bindinput="onTitleInput"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">分组</text>
+      <picker class="picker" mode="selector" range="{{groups}}" range-key="label" value="{{groupIndex}}" bindchange="onGroupChange">
+        <view class="picker-value">{{groups[groupIndex].label}}</view>
+      </picker>
+    </view>
+
+    <view class="form-item">
+      <text class="label">星级</text>
+      <view class="star-rating">
+        <image wx:for="{{[1,2,3,4,5]}}" wx:key="*this"
+          src="/images/star.png"
+          class="star-icon {{index < starRating ? 'active' : ''}}"
+          data-star="{{index + 1}}"
+          bindtap="onStarSelect" />
+      </view>
+    </view>
+
+    <view class="form-item">
+      <text class="label">接续/摘要 *</text>
+      <textarea class="textarea" placeholder="例如：名词 + は；概括该语法的核心用法" value="{{summary}}" bindinput="onSummaryInput" maxlength="200"/>
+    </view>
+
+    <view class="form-item">
+      <text class="label">详细说明 *</text>
+      <textarea class="textarea detail-textarea" placeholder="详细解释该语法的用法、含义，可添加例句" value="{{content}}" bindinput="onContentInput" maxlength="2000"/>
+    </view>
+
+    <!-- 例句列表 -->
+    <view class="form-item">
+      <text class="label">例句（必填，可添加多个）</text>
+      <view class="example-list" wx:if="{{examples.length > 0}}">
+        <view class="example-item" wx:for="{{examples}}" wx:key="index" wx:for-item="example" wx:for-index="idx">
+          <view class="example-text">
+            <text class="example-ja">{{example.ja}}</text>
+            <text class="example-zh">{{example.zh}}</text>
+          </view>
+          <text class="example-delete" bindtap="removeExample" data-index="{{idx}}">×</text>
+        </view>
+      </view>
+
+      <view class="example-input-group">
+        <input class="input" placeholder="日语例句" value="{{exampleInput}}" bindinput="onExampleInput"/>
+        <input class="input" placeholder="中文翻译" value="{{exampleTranslation}}" bindinput="onExampleTranslationInput"/>
+        <button class="btn-add-example" bindtap="addExample">添加例句</button>
+      </view>
+    </view>
+
+    <view class="btn-group">
+      <button class="btn-cancel" bindtap="goBack">取消</button>
+      <button class="btn-submit" bindtap="submitGrammar">保存</button>
+    </view>
+  </view>
+
+  <!-- 新建分组弹窗 -->
+  <view class="modal-mask" wx:if="{{showAddGroupModal}}" catchtap="closeAddGroupModal">
+    <view class="modal-content" catchtap="false">
+      <view class="modal-title">新建分组</view>
+      <view class="modal-input-group">
+        <input class="modal-input" placeholder="请输入标题 1（大字显示）" value="{{newGroupNameA}}" bindinput="onNameAInput" />
+        <input class="modal-input" placeholder="请输入标题 2（小字显示，可选）" value="{{newGroupNameC}}" bindinput="onNameCInput" />
+      </view>
+      <view class="modal-btn-group">
+        <button class="modal-btn-cancel" bindtap="closeAddGroupModal">取消</button>
+        <button class="modal-btn-confirm" bindtap="confirmAddGroup">确定</button>
+      </view>
+    </view>
+  </view>
+</view>

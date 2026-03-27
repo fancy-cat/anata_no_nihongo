@@ -1,0 +1,46 @@
+.container {
+  padding: 20rpx;
+  padding-bottom: 140rpx;
+}
+
+.word-card {
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+}
+
+.word-header {
+  display: flex;
+  align-items: baseline;
+  margin-bottom: 16rpx;
+}
+
+.word-text {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 16rpx;
+}
+
+.word-phonetic {
+  font-size: 26rpx;
+  color: #999;
+}
+
+.word-meaning {
+  font-size: 28rpx;
+  color: #666;
+  margin-bottom: 16rpx;
+}
+
+.loading {
+  text-align: center;
+  padding: 40rpx;
+  color: #999;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 100rpx 0;
+  color: #999;
+  font-size: 28rpx;
+}

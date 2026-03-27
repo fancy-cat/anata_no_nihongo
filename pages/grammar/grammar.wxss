@@ -3,14 +3,48 @@
   padding-bottom: 140rpx;
 }
 
-.search-box {
+/* 搜索悬浮球 */
+.search-float-btn {
+  position: fixed;
+  width: 80rpx;
+  height: 80rpx;
+  background-color: #4A90D9;
+  border-radius: 50%;
   display: flex;
   align-items: center;
-  padding: 16rpx 20rpx;
-  margin-bottom: 20rpx;
+  justify-content: center;
+  box-shadow: 0 4rpx 20rpx rgba(74, 144, 217, 0.4);
+  z-index: 999;
 }
 
-.search-input {
+.search-float-icon {
+  font-size: 40rpx;
+}
+
+/* 搜索弹窗 */
+.search-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.search-modal-content {
+  background-color: #fff;
+  border-radius: 16rpx;
+  padding: 24rpx 30rpx;
+  width: 600rpx;
+  display: flex;
+  align-items: center;
+}
+
+.search-modal-input {
   flex: 1;
   background-color: #f5f5f5;
   border-radius: 20rpx;
@@ -18,11 +52,13 @@
   font-size: 28rpx;
 }
 
-.search-icon {
-  font-size: 40rpx;
+.search-modal-icon {
+  font-size: 44rpx;
   margin-left: 20rpx;
   color: #4A90D9;
 }
+
+/* 搜索框旧样式已移除 */
 
 .add-btn {
   position: fixed;
@@ -43,24 +79,6 @@
   font-size: 60rpx;
   color: #fff;
   font-weight: 300;
-}
-
-.add-group-btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  padding: 16rpx 32rpx;
-  margin-top: 20rpx;
-  margin-bottom: 20rpx;
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  border-radius: 24rpx;
-  box-shadow: 0 4rpx 20rpx rgba(102, 126, 234, 0.3);
-}
-
-.add-group-btn text {
-  font-size: 28rpx;
-  font-weight: 600;
-  color: #fff;
 }
 
 .grammar-list {
@@ -252,4 +270,10 @@
   background-color: #fff3f3;
   color: #ff4444;
   border: 1rpx solid #ffd6d6;
+}
+
+.modal-btn-edit {
+  background-color: #e3f2fd;
+  color: #2196f3;
+  border: 1rpx solid #bbdefb;
 }

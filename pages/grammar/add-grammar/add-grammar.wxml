@@ -1,5 +1,34 @@
 <view class="container">
-  <view class="form-card card">
+  <!-- 添加例句模式 -->
+  <view class="form-card card" wx:if="{{addExampleMode}}">
+    <view class="example-title">{{title}}</view>
+
+    <view class="form-item">
+      <text class="label">例句（添加后可在详情页查看）</text>
+      <view class="example-list" wx:if="{{examples.length > 0}}">
+        <view class="example-item" wx:for="{{examples}}" wx:key="index" wx:for-item="example" wx:for-index="idx">
+          <view class="example-text">
+            <text class="example-ja">{{example.ja}}</text>
+            <text class="example-zh">{{example.zh}}</text>
+          </view>
+        </view>
+      </view>
+
+      <view class="example-input-group">
+        <input class="input" placeholder="日语例句" value="{{exampleInput}}" bindinput="onExampleInput"/>
+        <input class="input" placeholder="中文翻译" value="{{exampleTranslation}}" bindinput="onExampleTranslationInput"/>
+        <button class="btn-add-example" bindtap="addExample">添加例句</button>
+      </view>
+    </view>
+
+    <view class="btn-group">
+      <button class="btn-cancel" bindtap="goBack">取消</button>
+      <button class="btn-submit" bindtap="submitGrammar">保存</button>
+    </view>
+  </view>
+
+  <!-- 编辑/新建语法模式 -->
+  <view class="form-card card" wx:else>
     <view class="form-item">
       <text class="label">语法标题 *</text>
       <input class="input" placeholder="例如：～は、～が 的区别" value="{{title}}" bindinput="onTitleInput"/>

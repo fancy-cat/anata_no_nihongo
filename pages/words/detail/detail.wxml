@@ -1,0 +1,50 @@
+<view class="container">
+  <view class="detail-card">
+    <!-- 单词主体 -->
+    <view class="word-section">
+      <text class="word-text">{{wordData.word}}</text>
+      <text class="word-phonetic" wx:if="{{wordData.phonetic}}">{{wordData.phonetic}}</text>
+    </view>
+
+    <!-- 释义 -->
+    <view class="section">
+      <text class="section-label">释义</text>
+      <text class="section-content">{{wordData.meaning}}</text>
+    </view>
+
+    <!-- 例句 -->
+    <view class="section" wx:if="{{wordData.example}}">
+      <text class="section-label">例句</text>
+      <view class="example-box">
+        <text class="example-text">{{wordData.example}}</text>
+        <text class="example-translation" wx:if="{{wordData.exampleTranslation}}">{{wordData.exampleTranslation}}</text>
+      </view>
+    </view>
+
+    <!-- 辅助记忆 -->
+    <view class="section" wx:if="{{wordData.memoryAid}}">
+      <text class="section-label">辅助记忆</text>
+      <view class="memory-box">
+        <text class="memory-content">{{wordData.memoryAid}}</text>
+      </view>
+    </view>
+
+    <!-- 状态和日期 -->
+    <view class="meta-section">
+      <view class="meta-item">
+        <text class="meta-label">掌握程度</text>
+        <text class="status-tag status-{{wordData.status}}">{{statusText[wordData.status]}}</text>
+      </view>
+      <view class="meta-item">
+        <text class="meta-label">添加日期</text>
+        <text class="meta-content">{{wordData.createDate}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 底部按钮 -->
+  <view class="bottom-bar">
+    <button class="btn-edit" bindtap="editWord">编辑</button>
+    <button class="btn-delete" bindtap="deleteWord">删除</button>
+  </view>
+</view>

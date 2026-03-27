@@ -117,15 +117,33 @@
   right: 0;
   background-color: #fff;
   padding: 20rpx 30rpx;
+  display: flex;
+  gap: 16rpx;
   box-shadow: 0 -2rpx 10rpx rgba(0, 0, 0, 0.05);
 }
 
-.btn-back {
-  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-  color: #fff;
+.bottom-bar button {
+  flex: 1;
   border-radius: 12rpx;
   padding: 20rpx 0;
   font-size: 28rpx;
   font-weight: 600;
   border: none;
+}
+
+.btn-add-example {
+  background-color: #E3F2FD;
+  color: #1976D2;
+  flex: 2;
+}
+
+.btn-edit {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: #fff;
+}
+
+.btn-delete {
+  background-color: #fff3f3;
+  color: #ff4444;
+  border: 1rpx solid #ffd6d6;
 }

@@ -1,0 +1,22 @@
+<view class="container">
+  <!-- 单词列表 -->
+  <view class="words-list">
+    <view class="word-card card" wx:for="{{wordList}}" wx:key="_id" bindtap="showWordDetail" data-item="{{item}}">
+      <view class="word-header">
+        <text class="word-text">{{item.word}}</text>
+        <text class="word-phonetic">{{item.phonetic}}</text>
+      </view>
+      <view class="word-meaning">{{item.meaning}}</view>
+    </view>
+  </view>
+
+  <!-- 空状态 -->
+  <view class="empty-state" wx:if="{{wordList.length === 0 && !loading}}">
+    <text>暂无单词</text>
+  </view>
+
+  <!-- 加载状态 -->
+  <view class="loading" wx:if="{{loading}}">
+    <text>加载中...</text>
+  </view>
+</view>

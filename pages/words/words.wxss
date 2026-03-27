@@ -4,9 +4,13 @@
 }
 
 .stats-card {
+  padding: 30rpx 20rpx;
+}
+
+.stats-row {
   display: flex;
   justify-content: space-around;
-  padding: 40rpx 20rpx;
+  align-items: center;
 }
 
 .stat-item {
@@ -16,7 +20,7 @@
 }
 
 .stat-num {
-  font-size: 40rpx;
+  font-size: 56rpx;
   font-weight: bold;
   color: #4A90D9;
 }
@@ -101,43 +105,8 @@
   margin-bottom: 16rpx;
 }
 
-.word-footer {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-top: 1rpx solid #f0f0f0;
-  padding-top: 16rpx;
-}
-
-.word-date {
-  font-size: 24rpx;
-  color: #999;
-}
-
-.word-status {
-  font-size: 24rpx;
-  padding: 8rpx 16rpx;
-  border-radius: 20rpx;
-}
-
-.status-0 {
-  background-color: #ffe4d6;
-  color: #ff6b35;
-}
-
-.status-1 {
-  background-color: #fff3d6;
-  color: #ffa500;
-}
-
-.status-2 {
-  background-color: #d4edda;
-  color: #28a745;
-}
-
-.status-3 {
-  background-color: #d6eaff;
-  color: #4A90D9;
+.word-card {
+  padding: 30rpx;
 }
 
 .loading {

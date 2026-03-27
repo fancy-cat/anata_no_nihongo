@@ -8,6 +8,7 @@ Page({
     phonetic: "",
     meaning: "",
     example: "",
+    memoryAid: "",
     isEdit: false,
   },
 
@@ -18,6 +19,8 @@ Page({
         word: decodeURIComponent(options.word || ""),
         phonetic: decodeURIComponent(options.phonetic || ""),
         meaning: decodeURIComponent(options.meaning || ""),
+        example: decodeURIComponent(options.example || ""),
+        memoryAid: decodeURIComponent(options.memoryAid || ""),
         isEdit: true,
       });
       wx.setNavigationBarTitle({ title: "编辑单词" });
@@ -40,6 +43,10 @@ Page({
     this.setData({ example: e.detail.value });
   },
 
+  onMemoryAidInput: function (e) {
+    this.setData({ memoryAid: e.detail.value });
+  },
+
   goBack: function () {
     wx.navigateBack();
   },
@@ -51,7 +58,7 @@ Page({
       return;
     }
 
-    const { wordId, word, meaning, phonetic, example, isEdit } = this.data;
+    const { wordId, word, meaning, phonetic, example, memoryAid, isEdit } = this.data;
 
     if (!word.trim()) {
       wx.showToast({ title: "请输入单词", icon: "none" });
@@ -68,6 +75,7 @@ Page({
       phonetic: phonetic.trim(),
       meaning: meaning.trim(),
       example: example.trim(),
+      memoryAid: memoryAid.trim(),
       status: 0,
       reviewCount: 0,
       updateDate: new Date(),

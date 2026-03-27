@@ -6,6 +6,17 @@
   padding: 40rpx 30rpx;
 }
 
+/* 添加例句模式标题 */
+.example-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333;
+  text-align: center;
+  margin-bottom: 30rpx;
+  padding-bottom: 20rpx;
+  border-bottom: 1rpx solid #f0f0f0;
+}
+
 .form-item {
   margin-bottom: 30rpx;
 }
@@ -146,8 +157,9 @@
 }
 
 .btn-add-example {
-  background-color: #f0f0f0;
-  color: #4A90D9;
+  width: 100%;
+  background-color: #E3F2FD;
+  color: #1976D2;
   border-radius: 8rpx;
   padding: 16rpx 0;
   font-size: 26rpx;

@@ -23,6 +23,8 @@ Page({
   loadGrammar: function (id) {
     wx.showLoading({ title: "加载中..." });
 
+    const openid = this.getOpenid();
+
     db.collection("grammar")
       .doc(id)
       .get()
@@ -49,7 +51,52 @@ Page({
       });
   },
 
+  getOpenid: function () {
+    return app.globalData.openid || wx.getStorageSync("openid");
+  },
+
   goBack: function () {
     wx.navigateBack();
+  },
+
+  editGrammar: function () {
+    wx.navigateTo({
+      url: `/pages/grammar/add-grammar/add-grammar?id=${this.data.grammarId}`,
+    });
+  },
+
+  addExample: function () {
+    wx.navigateTo({
+      url: `/pages/grammar/add-grammar/add-grammar?id=${this.data.grammarId}&addExample=true`,
+    });
+  },
+
+  deleteGrammar: function () {
+    const that = this;
+    const openid = this.getOpenid();
+    if (!openid) {
+      wx.showToast({ title: "请先登录", icon: "none" });
+      return;
+    }
+
+    wx.showModal({
+      title: "确认删除",
+      content: `确定要删除"${this.data.title}"吗？`,
+      success: (res) => {
+        if (res.confirm) {
+          db.collection("grammar")
+            .doc(this.data.grammarId)
+            .remove()
+            .then(() => {
+              wx.showToast({ title: "删除成功", icon: "success" });
+              wx.navigateBack();
+            })
+            .catch((err) => {
+              wx.showToast({ title: "删除失败", icon: "none" });
+              console.error(err);
+            });
+        }
+      },
+    });
   },
 });

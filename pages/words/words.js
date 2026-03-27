@@ -10,7 +10,6 @@ Page({
     dueToday: 0,
     masteredWords: 0,
     loading: false,
-    statusText: ["新学", "熟悉中", "已熟悉", "已掌握"],
   },
 
   onLoad: function () {
@@ -141,103 +140,38 @@ Page({
     });
   },
 
+  goToWordList: function (e) {
+    const type = e.currentTarget.dataset.type;
+    let filterCondition = {};
+
+    if (type === "review") {
+      const threeDaysAgo = new Date();
+      threeDaysAgo.setDate(threeDaysAgo.getDate() - 3);
+      filterCondition = {
+        _openid: this.getOpenid(),
+        status: _.lt(3),
+        createDate: _.gte(threeDaysAgo),
+      };
+    } else if (type === "mastered") {
+      filterCondition = {
+        _openid: this.getOpenid(),
+        status: 3,
+      };
+    } else {
+      filterCondition = {
+        _openid: this.getOpenid(),
+      };
+    }
+
+    wx.navigateTo({
+      url: `/pages/words/list/list?filter=${encodeURIComponent(JSON.stringify(filterCondition))}&title=${type === "all" ? "全部单词" : type === "review" ? "今日需复习" : "已掌握"}`,
+    });
+  },
+
   showWordDetail: function (e) {
     const item = e.currentTarget.dataset.item;
-    const isMastered = item.status === 3;
-    const itemList = [
-      "编辑",
-      "删除",
-      isMastered ? "改为未掌握" : "标记为已掌握",
-    ];
-    if (item.isPinned) {
-      itemList.splice(1, 0, "取消首页展示");
-    } else {
-      itemList.splice(1, 0, "添加到首页");
-    }
-    wx.showActionSheet({
-      itemList: itemList,
-      success: (res) => {
-        if (res.tapIndex === 0) this.editWord(item);
-        else if (res.tapIndex === 1) {
-          if (item.isPinned) this.togglePin(item, false);
-          else this.togglePin(item, true);
-        } else if (res.tapIndex === 2) this.deleteWord(item);
-        else if (res.tapIndex === 3) {
-          if (isMastered) this.toggleMasteredStatus(item, false);
-          else this.markAsMastered(item);
-        }
-      },
-    });
-  },
-
-  editWord: function (item) {
     wx.navigateTo({
-      url: `/pages/words/add-word/add-word?id=${item._id}&word=${item.word}&meaning=${item.meaning}&phonetic=${item.phonetic || ""}`,
+      url: `/pages/words/detail/detail?id=${item._id}`,
     });
-  },
-
-  deleteWord: function (item) {
-    wx.showModal({
-      title: "确认删除",
-      content: `确定要删除单词"${item.word}"吗？`,
-      success: (res) => {
-        if (res.confirm) {
-          db.collection("words")
-            .doc(item._id)
-            .remove()
-            .then(() => {
-              wx.showToast({ title: "删除成功", icon: "success" });
-              this.loadWords();
-              this.loadStats();
-            });
-        }
-      },
-    });
-  },
-
-  markAsMastered: function (item) {
-    db.collection("words")
-      .doc(item._id)
-      .update({
-        data: { status: 3, updateDate: new Date() },
-      })
-      .then(() => {
-        wx.showToast({ title: "已标记为掌握", icon: "success" });
-        this.loadWords();
-        this.loadStats();
-      });
-  },
-
-  toggleMasteredStatus: function (item, toMastered) {
-    const newStatus = toMastered ? 3 : 0;
-    db.collection("words")
-      .doc(item._id)
-      .update({
-        data: { status: newStatus, updateDate: new Date() },
-      })
-      .then(() => {
-        wx.showToast({
-          title: toMastered ? "已标记为掌握" : "已改为未掌握",
-          icon: "success",
-        });
-        this.loadWords();
-        this.loadStats();
-      });
-  },
-
-  togglePin: function (item, pin) {
-    db.collection("words")
-      .doc(item._id)
-      .update({
-        data: { isPinned: pin, updateDate: new Date() },
-      })
-      .then(() => {
-        wx.showToast({
-          title: pin ? "已添加到首页" : "已取消首页展示",
-          icon: "success",
-        });
-        this.loadWords();
-        this.loadStats();
-      });
   },
 });

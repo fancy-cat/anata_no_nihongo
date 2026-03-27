@@ -89,7 +89,6 @@ Page({
     db.collection("plans")
       .add({
         data: {
-          _openid: openid,
           title: planTitle.trim(),
           content: planContent.trim(),
           dueDate: new Date(dueDate),

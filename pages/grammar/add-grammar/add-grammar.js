@@ -17,12 +17,23 @@ Page({
     newGroupNameA: "",
     newGroupNameC: "",
     starRating: 0,
+    addExampleMode: false,
   },
 
   db: null,
 
   onLoad: function (options) {
     this.db = wx.cloud.database();
+
+    // 检查是否是添加例句模式
+    if (options.addExample === "true") {
+      this.setData({ addExampleMode: true });
+      if (options.id) {
+        this.setData({ grammarId: options.id });
+        this.loadGrammarForAddExample(options.id);
+      }
+      return;
+    }
 
     if (options.id) {
       this.setData({
@@ -34,6 +45,26 @@ Page({
     } else {
       this.loadGroups();
     }
+  },
+
+  loadGrammarForAddExample: function (id) {
+    wx.showLoading({ title: "加载中..." });
+
+    db.collection("grammar")
+      .doc(id)
+      .get()
+      .then((res) => {
+        const data = res.data;
+        this.setData({
+          title: data.title,
+          examples: data.examples || [],
+        });
+        wx.hideLoading();
+      })
+      .catch((err) => {
+        wx.hideLoading();
+        console.error("加载语法失败", err);
+      });
   },
 
   loadGroups: function () {
@@ -164,7 +195,6 @@ Page({
     db.collection("grammar_groups")
       .add({
         data: {
-          _openid: openid,
           name: nameA + (nameC ? ":" + nameC : ""),
           nameA: nameA,
           nameC: nameC,
@@ -254,6 +284,43 @@ Page({
       return;
     }
 
+    // 添加例句模式
+    if (this.data.addExampleMode) {
+      const { grammarId, exampleInput, exampleTranslation, examples } = this.data;
+
+      if (!exampleInput.trim() || !exampleTranslation.trim()) {
+        wx.showToast({ title: "请填写日语和中文翻译", icon: "none" });
+        return;
+      }
+
+      const newExamples = [
+        ...examples,
+        {
+          ja: exampleInput.trim(),
+          zh: exampleTranslation.trim(),
+        },
+      ];
+
+      wx.showLoading({ title: "保存中..." });
+
+      this.db
+        .collection("grammar")
+        .doc(grammarId)
+        .update({ data: { examples: newExamples, updateDate: new Date() } })
+        .then(() => {
+          wx.hideLoading();
+          wx.showToast({ title: "添加成功", icon: "success" });
+          setTimeout(() => wx.navigateBack(), 1000);
+        })
+        .catch((err) => {
+          wx.hideLoading();
+          wx.showToast({ title: "添加失败", icon: "none" });
+          console.error(err);
+        });
+
+      return;
+    }
+
     const {
       grammarId,
       title,
@@ -288,15 +355,27 @@ Page({
 
     const groupId = (groups[groupIndex] && groups[groupIndex].value) || null;
     const groupName = (groups[groupIndex] && groups[groupIndex].label) || null;
+    const groupLabel = (groups[groupIndex] && groups[groupIndex].label) || "";
+    // 解析分组的 nameA 和 nameC
+    let groupNameA = "";
+    let groupNameC = "";
+    if (groupLabel.includes(":")) {
+      const parts = groupLabel.split(":");
+      groupNameA = parts[0];
+      groupNameC = parts[1] || "";
+    } else {
+      groupNameA = groupLabel;
+    }
 
     const data = {
-      _openid: openid,
       title: title.trim(),
       summary: summary.trim(),
       content: content.trim(),
       examples: examples,
       groupId: groupId,
       groupName: groupName,
+      groupNameA: groupNameA,
+      groupNameC: groupNameC,
       starRating: starRating,
       updateDate: new Date(),
     };

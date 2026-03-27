@@ -2,13 +2,18 @@
   "pages": [
     "pages/words/words",
     "pages/grammar/grammar",
+    "pages/tips/tips",
     "pages/profile/profile",
     "pages/words/add-word/add-word",
     "pages/words/review/review",
+    "pages/words/list/list",
+    "pages/words/detail/detail",
     "pages/grammar/add-grammar/add-grammar",
+    "pages/grammar/detail/detail",
     "pages/profile/edit-profile/edit-profile",
     "pages/profile/plans/plans",
-    "pages/challenge/challenge"
+    "pages/challenge/challenge",
+    "pages/challenge/quiz/quiz"
   ],
   "window": {
     "backgroundTextStyle": "light",
@@ -34,10 +39,10 @@
         "selectedIconPath": "images/grammar-active.png"
       },
       {
-        "pagePath": "pages/challenge/challenge",
-        "text": "挑战",
-        "iconPath": "images/challenge.png",
-        "selectedIconPath": "images/challenge-active.png"
+        "pagePath": "pages/tips/tips",
+        "text": "秘籍",
+        "iconPath": "images/tips.png",
+        "selectedIconPath": "images/tips-active.png"
       },
       {
         "pagePath": "pages/profile/profile",

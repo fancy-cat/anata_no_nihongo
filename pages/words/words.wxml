@@ -2,15 +2,15 @@
   <!-- 统计卡片 -->
   <view class="stats-card card">
     <view class="stats-row">
-      <view class="stat-item">
+      <view class="stat-item" bindtap="goToWordList" data-type="all">
         <text class="stat-num">{{totalWords}}</text>
         <text class="stat-label">总单词数</text>
       </view>
-      <view class="stat-item">
+      <view class="stat-item" bindtap="goToWordList" data-type="review">
         <text class="stat-num">{{dueToday}}</text>
         <text class="stat-label">今日需复习</text>
       </view>
-      <view class="stat-item">
+      <view class="stat-item" bindtap="goToWordList" data-type="mastered">
         <text class="stat-num">{{masteredWords}}</text>
         <text class="stat-label">已掌握</text>
       </view>
@@ -49,10 +49,6 @@
         <text class="word-phonetic">{{item.phonetic}}</text>
       </view>
       <view class="word-meaning">{{item.meaning}}</view>
-      <view class="word-footer">
-        <text class="word-date">添加于：{{item.createDate}}</text>
-        <text class="word-status status-{{item.status}}">{{statusText[item.status]}}</text>
-      </view>
     </view>
   </view>
 

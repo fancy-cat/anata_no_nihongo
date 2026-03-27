@@ -32,7 +32,15 @@ Page({
   setCurrentDate: function () {
     const now = new Date();
     const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日`;
-    const weekDays = ["周日", "周一", "周二", "周三", "周四", "周五", "周六"];
+    const weekDays = [
+      "日曜日",
+      "月曜日",
+      "火曜日",
+      "水曜日",
+      "木曜日",
+      "金曜日",
+      "土曜日",
+    ];
     this.setData({ currentDate: `${dateStr} ${weekDays[now.getDay()]}` });
   },
 
@@ -140,6 +148,10 @@ Page({
     wx.navigateTo({ url: "/pages/profile/plans/plans" });
   },
 
+  goToChallenge: function () {
+    wx.navigateTo({ url: "/pages/challenge/challenge" });
+  },
+
   togglePlan: function (e) {
     const id = e.currentTarget.dataset.id;
     db.collection("plans")
@@ -244,7 +256,7 @@ Page({
     wx.showModal({
       title: "关于学习助手",
       content:
-        "版本：1.0.0\n\n帮助你记录和学习英语单词、语法的小工具。\n\n祝你学习进步！",
+        "版本：1.0.0\n\n帮助你记录和学习日语单词、语法的小工具。\n\n祝你学习进步！N2必胜",
       showCancel: false,
     });
   },

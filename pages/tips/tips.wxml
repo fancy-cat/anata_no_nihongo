@@ -1,0 +1,71 @@
+<view class="container">
+  <!-- 添加秘籍按钮 -->
+  <view class="add-tip-btn" bindtap="showAddModal">
+    <text class="add-icon">+</text>
+    <text class="add-text">添加秘籍</text>
+  </view>
+
+  <!-- 秘籍列表 -->
+  <view class="tips-list">
+    <view class="tip-card" wx:for="{{tips}}" wx:key="_id">
+      <view class="tip-header" bindtap="toggleTip" data-id="{{item._id}}">
+        <view class="tip-header-left">
+          <text class="tip-icon">{{item.icon || '📖'}}</text>
+          <text class="tip-title">{{item.title}}</text>
+        </view>
+        <text class="tip-arrow">{{expandedTips[item._id] ? '▲' : '▼'}}</text>
+      </view>
+
+      <view class="tip-content" wx:if="{{expandedTips[item._id]}}">
+        <image class="tip-image" src="{{item.image}}" mode="widthFix" wx:if="{{item.image}}" bindtap="previewImage" data-src="{{item.image}}"></image>
+        <text class="tip-text">{{item.content}}</text>
+        <view class="tip-actions" wx:if="{{isAdmin}}">
+          <text class="tip-action-btn" bindtap="editTip" data-item="{{item}}">编辑</text>
+          <text class="tip-action-btn delete" bindtap="deleteTip" data-id="{{item._id}}">删除</text>
+        </view>
+      </view>
+    </view>
+
+    <view class="empty-state" wx:if="{{tips.length === 0 && !loading}}">
+      <text>暂无秘籍，点击添加第一个秘籍吧！</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text>加载中...</text>
+    </view>
+  </view>
+
+  <!-- 添加/编辑秘籍弹窗 -->
+  <view class="modal-mask" wx:if="{{showModal}}" catchtap="hideModal">
+    <view class="modal-content" catchtap="false">
+      <view class="modal-title">{{isEdit ? '编辑秘籍' : '添加秘籍'}}</view>
+
+      <view class="form-item">
+        <text class="label">标题</text>
+        <input class="input" placeholder="请输入秘籍标题（可选）" value="{{formTitle}}" bindinput="onTitleInput"/>
+      </view>
+
+      <view class="form-item">
+        <text class="label">图片（可选）</text>
+        <view class="image-upload" bindtap="chooseImage">
+          <image class="preview-image" src="{{formImage}}" mode="aspectFill" wx:if="{{formImage}}"></image>
+          <view class="upload-placeholder" wx:else>
+            <text class="upload-icon">📷</text>
+            <text class="upload-text">点击上传图片</text>
+          </view>
+        </view>
+        <text class="remove-image" wx:if="{{formImage}}" bindtap="removeImage">✕ 移除图片</text>
+      </view>
+
+      <view class="form-item">
+        <text class="label">内容</text>
+        <textarea class="textarea" placeholder="请输入秘籍内容（可选）" value="{{formContent}}" bindinput="onContentInput" maxlength="1000"/>
+      </view>
+
+      <view class="modal-btn-group">
+        <button class="modal-btn-cancel" bindtap="hideModal">取消</button>
+        <button class="modal-btn-confirm" bindtap="submitTip">保存</button>
+      </view>
+    </view>
+  </view>
+</view>

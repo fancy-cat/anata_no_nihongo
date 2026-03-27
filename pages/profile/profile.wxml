@@ -58,6 +58,15 @@
     </view>
   </view>
 
+  <!-- 挑战入口 -->
+  <view class="section">
+    <view class="challenge-btn" bindtap="goToChallenge">
+      <text class="challenge-icon">🎯</text>
+      <text class="challenge-text">语法挑战</text>
+      <text class="challenge-arrow">></text>
+    </view>
+  </view>
+
   <!-- 功能菜单 -->
   <view class="menu-section">
     <view class="menu-item" bindtap="exportData">

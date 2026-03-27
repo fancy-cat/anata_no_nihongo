@@ -20,6 +20,11 @@
       <textarea class="textarea" placeholder="添加日语例句帮助记忆，可标注假名" value="{{example}}" bindinput="onExampleInput" maxlength="500"/>
     </view>
 
+    <view class="form-item">
+      <text class="label">辅助记忆（可选）</text>
+      <textarea class="textarea" placeholder="添加记忆技巧、词源、联想等帮助记忆的内容" value="{{memoryAid}}" bindinput="onMemoryAidInput" maxlength="500"/>
+    </view>
+
     <view class="btn-group">
       <button class="btn-cancel" bindtap="goBack">取消</button>
       <button class="btn-submit" bindtap="submitWord">保存</button>

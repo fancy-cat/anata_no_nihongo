@@ -1,6 +1,6 @@
 <view class="container">
   <!-- 设置区域 -->
-  <view class="settings-card card" wx:if="{{!currentQuestion}}">
+  <view class="settings-card card">
     <view class="section-title">挑战模式</view>
     <view class="mode-selector">
       <view class="mode-item {{mode === 'random' ? 'active' : ''}}" bindtap="onModeChange" data-mode="random">
@@ -29,64 +29,11 @@
     </view>
 
     <button class="btn-start" bindtap="startChallenge">开始挑战</button>
-  </view>
-
-  <!-- 答题区域 -->
-  <view class="question-card card" wx:if="{{currentQuestion}}">
-    <!-- 进度统计 -->
-    <view class="stats-bar">
-      <view class="stat-item">
-        <text class="stat-value">{{streak}}</text>
-        <text class="stat-label">连续</text>
-      </view>
-      <view class="stat-item">
-        <text class="stat-value">{{correctCount}}/{{totalAnswered}}</text>
-        <text class="stat-label">正确率</text>
-      </view>
-    </view>
-
-    <!-- 题目内容 -->
-    <view class="question-content">
-      <view class="question-label">{{questionType === 'zh2ja' ? '请翻译为日语' : '请翻译为中文'}}</view>
-      <view class="question-text">
-        {{questionType === 'zh2ja' ? currentQuestion.example.zh : currentQuestion.example.ja}}
-      </view>
-    </view>
-
-    <!-- 输入区域 -->
-    <view class="input-section">
-      <textarea
-        class="answer-input"
-        placeholder="请输入你的答案"
-        value="{{userInput}}"
-        bindinput="onInput"
-        maxlength="200"
-        disabled="{{result !== null}}"
-      />
-    </view>
-
-    <!-- 结果反馈 -->
-    <view class="result-section {{result}}" wx:if="{{result}}">
-      <view class="result-icon">{{result === 'correct' ? '✓' : '✗'}}</view>
-      <view class="result-text">
-        {{result === 'correct' ? '回答正确！' : '回答错误'}}
-      </view>
-      <view class="correct-answer" wx:if="{{result === 'wrong'}}">
-        <text class="label">正确答案：</text>
-        <text>{{questionType === 'zh2ja' ? currentQuestion.example.ja : currentQuestion.example.zh}}</text>
-      </view>
-    </view>
-
-    <!-- 操作按钮 -->
-    <view class="btn-group">
-      <button class="btn-show-answer" bindtap="showAnswer" wx:if="{{!result}}">查看答案</button>
-      <button class="btn-submit-answer" bindtap="submitAnswer" wx:if="{{!result}}">提交答案</button>
-      <button class="btn-next" bindtap="nextQuestion" wx:if="{{result}}">下一题</button>
-    </view>
+    <button class="btn-exit" bindtap="exitChallenge">退出挑战</button>
   </view>
 
   <!-- 空状态 -->
-  <view class="empty-state" wx:if="{{!currentQuestion && groups.length === 0}}">
+  <view class="empty-state" wx:if="{{groups.length === 0}}">
     <text>请先在语法页面添加语法点和例句</text>
   </view>
 </view>
